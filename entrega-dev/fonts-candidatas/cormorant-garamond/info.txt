@@ -1,0 +1,2 @@
+﻿license: SIL Open Font License (OFL)
+link: https://www.fontspace.com/cormorant-garamond-font-f37233

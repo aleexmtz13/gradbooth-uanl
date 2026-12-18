@@ -1,0 +1,2 @@
+﻿license: GPL
+link: https://www.fontspace.com/accanthis-adf-std-font-f13355
