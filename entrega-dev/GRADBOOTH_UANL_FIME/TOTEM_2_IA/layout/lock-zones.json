@@ -1,0 +1,151 @@
+{
+  "_info": {
+    "que_es": "CANDADO DE FONDO (solo Tótem 2). Después de que la IA genera, el sistema vuelve a pegar los píxeles ORIGINALES de la referencia 1 (template) en estas zonas. Así el marco, el logo UANL y las áreas donde va el texto quedan idénticos al template aunque la IA se haya desviado.",
+    "coordenadas": "Normalizadas 0-1 sobre el canvas del template (igual que text-zones.json). rect = x, y, w, h. ellipse = cx, cy, rx, ry.",
+    "modos": "lock_rects / lock_ellipses: se pegan del template. keep_rects / keep_ellipses: lo CONTRARIO, todo el lienzo se pega del template EXCEPTO estas zonas (donde vive la persona).",
+    "borde_suave": "Mezclar con un borde difuminado de feather_px (gaussiano) para que no se vea la costura.",
+    "medicion": "Medidas a ojo sobre una cuadrícula de 0.05. ⚠️ El dev debe verificarlas una vez superponiendo las cajas sobre cada base (las bases -f y -m comparten composición) y ajustar si hace falta. En Future Legacy dejar 2-3 % de margen dentro del aro dorado para no comerse la cara."
+  },
+  "grad-card": {
+    "modo": "lock",
+    "feather_px": 10,
+    "lock_rects": [
+      {
+        "id": "marco_sup",
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.035
+      },
+      {
+        "id": "marco_izq",
+        "x": 0,
+        "y": 0,
+        "w": 0.05,
+        "h": 1
+      },
+      {
+        "id": "marco_der",
+        "x": 0.95,
+        "y": 0,
+        "w": 0.05,
+        "h": 1
+      },
+      {
+        "id": "placa_y_marco_inf",
+        "x": 0,
+        "y": 0.785,
+        "w": 1,
+        "h": 0.215,
+        "nota": "Placa plateada en blanco: aquí va el nombre, carrera y generación"
+      },
+      {
+        "id": "logo_uanl",
+        "x": 0.64,
+        "y": 0.04,
+        "w": 0.3,
+        "h": 0.095
+      }
+    ]
+  },
+  "grad-poster-revista": {
+    "modo": "lock",
+    "feather_px": 8,
+    "lock_rects": [
+      {
+        "id": "logo_uanl",
+        "x": 0.76,
+        "y": 0.895,
+        "w": 0.22,
+        "h": 0.07
+      }
+    ],
+    "nota": "La cabecera y el titular quedan encima de la persona o del piso, por eso no se bloquean: la IA debe dejar esas zonas como en el template (regla del prompt) y el QA las revisa."
+  },
+  "grad-poster-moda": {
+    "modo": "lock",
+    "feather_px": 8,
+    "lock_rects": [
+      {
+        "id": "logo_uanl",
+        "x": 0.76,
+        "y": 0.885,
+        "w": 0.22,
+        "h": 0.08
+      }
+    ]
+  },
+  "grad-poster-cine": {
+    "modo": "lock",
+    "feather_px": 8,
+    "lock_rects": [
+      {
+        "id": "logo_uanl",
+        "x": 0.38,
+        "y": 0.89,
+        "w": 0.24,
+        "h": 0.08
+      }
+    ]
+  },
+  "future-legacy": {
+    "modo": "keep",
+    "feather_px": 6,
+    "keep_ellipses": [
+      {
+        "id": "retrato_central",
+        "cx": 0.497,
+        "cy": 0.565,
+        "rx": 0.195,
+        "ry": 0.205
+      },
+      {
+        "id": "medallon_5",
+        "cx": 0.241,
+        "cy": 0.368,
+        "rx": 0.117,
+        "ry": 0.094
+      },
+      {
+        "id": "medallon_10",
+        "cx": 0.759,
+        "cy": 0.368,
+        "rx": 0.117,
+        "ry": 0.094
+      },
+      {
+        "id": "medallon_15",
+        "cx": 0.241,
+        "cy": 0.754,
+        "rx": 0.117,
+        "ry": 0.094
+      },
+      {
+        "id": "medallon_20",
+        "cx": 0.759,
+        "cy": 0.754,
+        "rx": 0.117,
+        "ry": 0.094
+      }
+    ],
+    "nota": "Todo lo que está fuera del óvalo y los 4 medallones (papel, aros dorados, logo, áreas de texto) se toma del template. Solo el interior de las 5 fotos viene de la IA."
+  },
+  "memory-booth": {
+    "modo": "ninguno",
+    "nota": "No hay candado: las personas pueden tapar cualquier parte del fondo. En su lugar el QA revisa que las cabezas queden debajo de head_ceiling_y (para no tapar el emblema UANL) y que los pies o el corte del grupo queden sobre el piso.",
+    "head_ceiling_y": {
+      "escudo-h": 0.22,
+      "escudo-v": 0.15,
+      "estudio-h": 0.1,
+      "estudio-v": 0.1,
+      "campus-h": "por definir",
+      "campus-v": "por definir"
+    },
+    "piso_y": {
+      "escudo-h": 0.85,
+      "escudo-v": 0.82,
+      "estudio-h": 0.86,
+      "estudio-v": "por definir"
+    }
+  }
+}
