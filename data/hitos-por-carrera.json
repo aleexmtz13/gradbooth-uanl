@@ -1,0 +1,531 @@
+{
+  "_nota": "Base de hitos de Future Legacy. 'titulo' va en el template con su variante por género; 'scene' describe el medallón. 'carreras_activas' es la lista que muestra el tótem (FIME); el resto se conserva como referencia de otras facultades.",
+  "frase_final": "Tu historia apenas comienza",
+  "carreras_activas": [
+    "ing-mecanica-electrica",
+    "ing-mecanica-administracion",
+    "ing-mecanica-admin-empresarial-dual",
+    "ing-mecatronica",
+    "ing-biomedica",
+    "ing-manufactura",
+    "ing-materiales",
+    "ing-aeronautica",
+    "ing-automatizacion-sistemas-inteligentes"
+  ],
+  "nombres": {
+    "ing-mecanica-electrica": {
+      "nombre": "Ingeniería Mecánica y Eléctrica",
+      "corto": "Mecánica y Eléctrica"
+    },
+    "ing-mecanica-administracion": {
+      "nombre": "Ingeniería Mecánica y Administración",
+      "corto": "Mecánica y Administración"
+    },
+    "ing-mecanica-admin-empresarial-dual": {
+      "nombre": "Ingeniería Mecánica y Administración Empresarial (modalidad dual)",
+      "corto": "Mecánica y Adm. Empresarial (dual)"
+    },
+    "ing-mecatronica": {
+      "nombre": "Ingeniería Mecatrónica",
+      "corto": "Mecatrónica"
+    },
+    "ing-biomedica": {
+      "nombre": "Ingeniería Biomédica",
+      "corto": "Biomédica"
+    },
+    "ing-manufactura": {
+      "nombre": "Ingeniería de Manufactura",
+      "corto": "Manufactura"
+    },
+    "ing-materiales": {
+      "nombre": "Ingeniería de Materiales",
+      "corto": "Materiales"
+    },
+    "ing-aeronautica": {
+      "nombre": "Ingeniería Aeronáutica",
+      "corto": "Aeronáutica"
+    },
+    "ing-automatizacion-sistemas-inteligentes": {
+      "nombre": "Ingeniería en Automatización y Sistemas Inteligentes",
+      "corto": "Automatización y Sist. Inteligentes"
+    }
+  },
+  "carreras": {
+    "derecho": [
+      {
+        "anio": 5,
+        "titulo": {
+          "m": "Asociado senior en despacho internacional",
+          "f": "Asociada senior en despacho internacional"
+        },
+        "scene": "leading a strategy meeting in a glass boardroom of an international law firm, reviewing documents with colleagues"
+      },
+      {
+        "anio": 10,
+        "titulo": {
+          "m": "Socio fundador de su propio despacho",
+          "f": "Socia fundadora de su propio despacho"
+        },
+        "scene": "standing proudly at the entrance of their own newly opened law firm, plain frosted glass door behind them with no text"
+      },
+      {
+        "anio": 15,
+        "titulo": {
+          "m": "Fiscal Estatal de Nuevo León",
+          "f": "Fiscal Estatal de Nuevo León"
+        },
+        "scene": "speaking at a podium during a formal press conference in a government building, microphones in front, plain curtain behind, no flags or signs"
+      },
+      {
+        "anio": 20,
+        "titulo": {
+          "m": "Presidente del Tribunal Superior de Justicia",
+          "f": "Presidenta del Tribunal Superior de Justicia"
+        },
+        "scene": "presiding from the bench of a grand wood-paneled high court, wearing a black judicial robe"
+      }
+    ],
+    "medicina": [
+      {
+        "anio": 5,
+        "titulo": {
+          "m": "Médico especialista en cirugía cardiovascular",
+          "f": "Médica especialista en cirugía cardiovascular"
+        },
+        "scene": "in surgical scrubs and cap with mask lowered, in a modern operating room, reviewing a heart scan on a monitor"
+      },
+      {
+        "anio": 10,
+        "titulo": {
+          "m": "Jefe de cardiología en hospital privado",
+          "f": "Jefa de cardiología en hospital privado"
+        },
+        "scene": "in a white coat walking a bright hospital corridor at the head of a medical team"
+      },
+      {
+        "anio": 15,
+        "titulo": {
+          "m": "Fundador de su propia clínica especializada",
+          "f": "Fundadora de su propia clínica especializada"
+        },
+        "scene": "cutting a ribbon at the opening of a modern private cardiac clinic, staff applauding around them"
+      },
+      {
+        "anio": 20,
+        "titulo": {
+          "m": "Entre los 10 mejores cirujanos de México",
+          "f": "Entre las 10 mejores cirujanas de México"
+        },
+        "scene": "receiving a recognition on stage at a medical gala, in formal wear, under warm stage light"
+      }
+    ],
+    "negocios": [
+      {
+        "anio": 5,
+        "titulo": {
+          "m": "Gerente de expansión en empresa Fortune 500",
+          "f": "Gerente de expansión en empresa Fortune 500"
+        },
+        "scene": "pointing at a map of new markets on a large wall screen, presenting to a corporate team"
+      },
+      {
+        "anio": 10,
+        "titulo": {
+          "m": "Director regional Latinoamérica",
+          "f": "Directora regional Latinoamérica"
+        },
+        "scene": "shaking hands with executives on a corporate rooftop terrace with a Latin American skyline behind"
+      },
+      {
+        "anio": 15,
+        "titulo": {
+          "m": "Fundador y CEO de su propia empresa",
+          "f": "Fundadora y CEO de su propia empresa"
+        },
+        "scene": "speaking to their employees in a modern open-plan headquarters, everyone standing and engaged"
+      },
+      {
+        "anio": 20,
+        "titulo": {
+          "m": "Líder empresarial reconocido en México",
+          "f": "Líder empresarial reconocida en México"
+        },
+        "scene": "on a keynote stage at a business summit, addressing a large audience, lit by a single warm spotlight"
+      }
+    ],
+    "arquitectura": [
+      {
+        "anio": 5,
+        "titulo": {
+          "m": "Arquitecto asociado en firma internacional",
+          "f": "Arquitecta asociada en firma internacional"
+        },
+        "scene": "reviewing large blueprints beside a white architectural scale model in a bright international studio"
+      },
+      {
+        "anio": 10,
+        "titulo": {
+          "m": "Socio director de su propio estudio",
+          "f": "Socia directora de su propio estudio"
+        },
+        "scene": "leading a design critique in their own studio, surrounded by models and material samples"
+      },
+      {
+        "anio": 15,
+        "titulo": {
+          "m": "Premio Nacional de Arquitectura",
+          "f": "Premio Nacional de Arquitectura"
+        },
+        "scene": "holding an unbranded award on stage at a formal ceremony, in elegant black clothing"
+      },
+      {
+        "anio": 20,
+        "titulo": {
+          "m": "Obra seleccionada para la Bienal de Venecia",
+          "f": "Obra seleccionada para la Bienal de Venecia"
+        },
+        "scene": "standing inside their own large-scale pavilion installation in Venice, with visitors walking around it, no signage"
+      }
+    ],
+    "psicologia": [
+      {
+        "anio": 5,
+        "titulo": {
+          "m": "Psicoterapeuta con consulta privada establecida",
+          "f": "Psicoterapeuta con consulta privada establecida"
+        },
+        "scene": "in a warm, private consulting room listening attentively, with a notebook, the client seen only from behind"
+      },
+      {
+        "anio": 10,
+        "titulo": {
+          "m": "Director de bienestar en empresa Fortune 500",
+          "f": "Directora de bienestar en empresa Fortune 500"
+        },
+        "scene": "leading a wellbeing workshop for employees in a bright corporate room, the group in a circle"
+      },
+      {
+        "anio": 15,
+        "titulo": {
+          "m": "Autor de bestseller en desarrollo personal",
+          "f": "Autora de bestseller en desarrollo personal"
+        },
+        "scene": "signing copies of a book at a crowded bookstore table, the book covers blank and unreadable"
+      },
+      {
+        "anio": 20,
+        "titulo": {
+          "m": "Conferencista internacional en salud mental",
+          "f": "Conferencista internacional en salud mental"
+        },
+        "scene": "on a large international conference stage, gesturing openly, with an attentive audience in silhouette"
+      }
+    ],
+    "ing-mecanica-electrica": [
+      {
+        "anio": 5,
+        "titulo": {
+          "m": "Ingeniero de proyectos en planta de energía",
+          "f": "Ingeniera de proyectos en planta de energía"
+        },
+        "scene": "wearing a white hard hat and safety vest, inspecting large electrical transformers at a power substation, tablet in hand"
+      },
+      {
+        "anio": 10,
+        "titulo": {
+          "m": "Gerente de ingeniería eléctrica industrial",
+          "f": "Gerente de ingeniería eléctrica industrial"
+        },
+        "scene": "in business casual with a hard hat under the arm, leading a team in a modern power plant control room full of monitors"
+      },
+      {
+        "anio": 15,
+        "titulo": {
+          "m": "Director de parque de energía renovable",
+          "f": "Directora de parque de energía renovable"
+        },
+        "scene": "standing confidently among rows of solar panels and wind turbines at golden hour, in a smart jacket"
+      },
+      {
+        "anio": 20,
+        "titulo": {
+          "m": "Fundador de su propia firma de ingeniería",
+          "f": "Fundadora de su propia firma de ingeniería"
+        },
+        "scene": "in an elegant suit in the lobby of their own engineering firm, plain frosted glass wall behind them with no text"
+      }
+    ],
+    "ing-mecanica-administracion": [
+      {
+        "anio": 5,
+        "titulo": {
+          "m": "Supervisor de producción en planta automotriz",
+          "f": "Supervisora de producción en planta automotriz"
+        },
+        "scene": "wearing safety glasses and vest on a bright automotive assembly line, reviewing a production board with operators"
+      },
+      {
+        "anio": 10,
+        "titulo": {
+          "m": "Gerente de operaciones industriales",
+          "f": "Gerente de operaciones industriales"
+        },
+        "scene": "presenting production results on a large screen to managers in a modern plant meeting room"
+      },
+      {
+        "anio": 15,
+        "titulo": {
+          "m": "Director general de planta",
+          "f": "Directora general de planta"
+        },
+        "scene": "walking the floor of a large modern factory in a suit, leading a group of engineers"
+      },
+      {
+        "anio": 20,
+        "titulo": {
+          "m": "Fundador y CEO de su empresa industrial",
+          "f": "Fundadora y CEO de su empresa industrial"
+        },
+        "scene": "standing proudly in front of their own manufacturing company building at sunset, plain facade with no signs"
+      }
+    ],
+    "ing-mecanica-admin-empresarial-dual": [
+      {
+        "anio": 5,
+        "titulo": {
+          "m": "Líder de proyectos de mejora continua",
+          "f": "Líder de proyectos de mejora continua"
+        },
+        "scene": "standing at a whiteboard with process diagrams and sticky notes, leading a continuous improvement workshop in a plant office"
+      },
+      {
+        "anio": 10,
+        "titulo": {
+          "m": "Gerente de cadena de suministro",
+          "f": "Gerente de cadena de suministro"
+        },
+        "scene": "in a large modern warehouse with tall racks and forklifts, reviewing logistics data on a tablet with a colleague"
+      },
+      {
+        "anio": 15,
+        "titulo": {
+          "m": "Director de operaciones para Latinoamérica",
+          "f": "Directora de operaciones para Latinoamérica"
+        },
+        "scene": "shaking hands with executives on a corporate rooftop terrace with a modern Latin American skyline behind"
+      },
+      {
+        "anio": 20,
+        "titulo": {
+          "m": "Consejero de empresas industriales",
+          "f": "Consejera de empresas industriales"
+        },
+        "scene": "seated at the head of a long boardroom table during a board meeting, in a dark suit, warm light"
+      }
+    ],
+    "ing-mecatronica": [
+      {
+        "anio": 5,
+        "titulo": {
+          "m": "Ingeniero de automatización robótica",
+          "f": "Ingeniera de automatización robótica"
+        },
+        "scene": "programming an orange industrial robotic arm with a teach pendant in a clean automation cell"
+      },
+      {
+        "anio": 10,
+        "titulo": {
+          "m": "Líder de desarrollo de robots industriales",
+          "f": "Líder de desarrollo de robots industriales"
+        },
+        "scene": "in a high-tech robotics lab, examining a humanoid robot prototype with a small team of engineers"
+      },
+      {
+        "anio": 15,
+        "titulo": {
+          "m": "Fundador de su startup de robótica",
+          "f": "Fundadora de su startup de robótica"
+        },
+        "scene": "in a bright modern startup workshop, presenting a sleek autonomous mobile robot to investors"
+      },
+      {
+        "anio": 20,
+        "titulo": {
+          "m": "Referente de la robótica en México",
+          "f": "Referente de la robótica en México"
+        },
+        "scene": "giving a keynote on a large conference stage under warm spotlights, a robotic arm displayed beside them, no text on screens"
+      }
+    ],
+    "ing-biomedica": [
+      {
+        "anio": 5,
+        "titulo": {
+          "m": "Ingeniero de equipo médico hospitalario",
+          "f": "Ingeniera de equipo médico hospitalario"
+        },
+        "scene": "calibrating advanced medical monitoring equipment beside a hospital bed in a modern hospital room"
+      },
+      {
+        "anio": 10,
+        "titulo": {
+          "m": "Diseñador de dispositivos médicos",
+          "f": "Diseñadora de dispositivos médicos"
+        },
+        "scene": "in a clean lab holding a high-tech prosthetic hand prototype, 3D printer working in the background"
+      },
+      {
+        "anio": 15,
+        "titulo": {
+          "m": "Director de innovación en tecnología médica",
+          "f": "Directora de innovación en tecnología médica"
+        },
+        "scene": "leading a team meeting in a modern medical technology R&D lab with an MRI scanner visible through a glass wall"
+      },
+      {
+        "anio": 20,
+        "titulo": {
+          "m": "Creador de tecnología médica que cambia vidas",
+          "f": "Creadora de tecnología médica que cambia vidas"
+        },
+        "scene": "smiling beside a happy patient walking with an advanced bionic leg prosthesis in a bright rehabilitation center"
+      }
+    ],
+    "ing-manufactura": [
+      {
+        "anio": 5,
+        "titulo": {
+          "m": "Ingeniero de procesos en manufactura avanzada",
+          "f": "Ingeniera de procesos en manufactura avanzada"
+        },
+        "scene": "wearing safety glasses, inspecting a precision machined metal part beside a CNC machine"
+      },
+      {
+        "anio": 10,
+        "titulo": {
+          "m": "Gerente de manufactura avanzada",
+          "f": "Gerente de manufactura avanzada"
+        },
+        "scene": "overseeing a smart factory floor full of robotic arms and conveyors from an elevated walkway"
+      },
+      {
+        "anio": 15,
+        "titulo": {
+          "m": "Director de planta de alta tecnología",
+          "f": "Directora de planta de alta tecnología"
+        },
+        "scene": "in a suit in a pristine high-tech production hall, discussing a digital dashboard with plant managers"
+      },
+      {
+        "anio": 20,
+        "titulo": {
+          "m": "Fundador de su propia planta de manufactura",
+          "f": "Fundadora de su propia planta de manufactura"
+        },
+        "scene": "cutting a ribbon at the inauguration of a large modern manufacturing plant, staff applauding around them"
+      }
+    ],
+    "ing-materiales": [
+      {
+        "anio": 5,
+        "titulo": {
+          "m": "Investigador en laboratorio de materiales",
+          "f": "Investigadora en laboratorio de materiales"
+        },
+        "scene": "in a white lab coat looking into an electron microscope in a modern materials science laboratory"
+      },
+      {
+        "anio": 10,
+        "titulo": {
+          "m": "Líder de desarrollo de nuevos materiales",
+          "f": "Líder de desarrollo de nuevos materiales"
+        },
+        "scene": "holding a sample of advanced carbon fiber composite, discussing it with colleagues in a materials testing lab"
+      },
+      {
+        "anio": 15,
+        "titulo": {
+          "m": "Director de innovación en la industria del acero",
+          "f": "Directora de innovación en la industria del acero"
+        },
+        "scene": "wearing a hard hat and reflective jacket at a steel mill, glowing molten steel in the background"
+      },
+      {
+        "anio": 20,
+        "titulo": {
+          "m": "Científico con patentes reconocidas a nivel internacional",
+          "f": "Científica con patentes reconocidas a nivel internacional"
+        },
+        "scene": "receiving an award on stage at a formal international science gala, in formal wear, under warm stage light"
+      }
+    ],
+    "ing-aeronautica": [
+      {
+        "anio": 5,
+        "titulo": {
+          "m": "Ingeniero de mantenimiento aeronáutico",
+          "f": "Ingeniera de mantenimiento aeronáutico"
+        },
+        "scene": "in a reflective vest inspecting the jet engine of a commercial airplane inside a large hangar"
+      },
+      {
+        "anio": 10,
+        "titulo": {
+          "m": "Ingeniero en jefe de diseño de aeronaves",
+          "f": "Ingeniera en jefe de diseño de aeronaves"
+        },
+        "scene": "in an aerospace design studio, reviewing a large 3D aircraft model on screens with a team"
+      },
+      {
+        "anio": 15,
+        "titulo": {
+          "m": "Director de programa aeroespacial",
+          "f": "Directora de programa aeroespacial"
+        },
+        "scene": "standing in front of a new white aircraft prototype on an airfield runway, team behind them, no logos on the aircraft"
+      },
+      {
+        "anio": 20,
+        "titulo": {
+          "m": "Líder de la industria aeroespacial mexicana",
+          "f": "Líder de la industria aeroespacial mexicana"
+        },
+        "scene": "in a suit in a mission control room with large screens showing a satellite orbit, team applauding, no flags"
+      }
+    ],
+    "ing-automatizacion-sistemas-inteligentes": [
+      {
+        "anio": 5,
+        "titulo": {
+          "m": "Ingeniero de sistemas inteligentes",
+          "f": "Ingeniera de sistemas inteligentes"
+        },
+        "scene": "configuring an industrial control panel with a laptop in a modern automated production line"
+      },
+      {
+        "anio": 10,
+        "titulo": {
+          "m": "Arquitecto de soluciones de IA industrial",
+          "f": "Arquitecta de soluciones de IA industrial"
+        },
+        "scene": "presenting abstract data visualizations on a large glowing touchscreen wall to engineers in a high-tech operations center"
+      },
+      {
+        "anio": 15,
+        "titulo": {
+          "m": "Fundador de empresa de automatización con IA",
+          "f": "Fundadora de empresa de automatización con IA"
+        },
+        "scene": "in a bright modern tech office with their team gathered around, celebrating a successful launch"
+      },
+      {
+        "anio": 20,
+        "titulo": {
+          "m": "Referente en inteligencia artificial en México",
+          "f": "Referente en inteligencia artificial en México"
+        },
+        "scene": "giving a keynote on a large technology conference stage under blue and warm lights, audience in silhouette, no text on screens"
+      }
+    ]
+  }
+}

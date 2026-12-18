@@ -1,0 +1,255 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tótem de Graduaciones Ready</title>
+<meta name="claude:search" content="Demo interactivo de un tótem fotográfico vertical para graduaciones. Se elige una experiencia en un mosaico, se capturan nombre y carrera, se simula la foto y se ve el resultado con código QR. Pantallas navy y dorado estilo collegiate, como un kiosko táctil o photobooth.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Oswald:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#0b0e1a;color:#F5F0E6;font:16px/1.5 Montserrat,system-ui,sans-serif;overflow:hidden}
+#wrap{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+#stage{position:relative;width:1080px;height:1920px;transform-origin:top left;overflow:hidden;background:#12172B;user-select:none;-webkit-user-select:none}
+#box{position:relative}
+.note{font-size:13px;color:#9aa0b4;text-align:center;padding:0 12px}
+.scr{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .35s}
+.scr.on{opacity:1;pointer-events:auto}
+.bg{position:absolute;inset:0;width:100%;height:100%}
+.abs{position:absolute}
+.hit{position:absolute;cursor:pointer}
+.btn{position:absolute;width:466px;height:142px;cursor:pointer;transition:transform .08s}
+.btn:active{transform:translateY(4px)}
+.btn.off{opacity:.35;pointer-events:none}
+.ripple{position:absolute;width:80px;height:80px;margin:-40px 0 0 -40px;border-radius:50%;border:8px solid #fff;pointer-events:none;animation:rp .5s ease-out forwards;z-index:50}
+@keyframes rp{from{transform:scale(.6);opacity:.9}to{transform:scale(2.6);opacity:0}}
+/* bienvenida */
+#shield{position:absolute;left:127px;top:519px;width:826px;animation:beat 1.2s infinite}
+@keyframes beat{0%{transform:scale(1)}8.3%{transform:scale(1.055)}17%{transform:scale(1)}26.7%{transform:scale(1.035)}36%,100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){#shield{animation:none}}
+/* mosaico */
+.tile{position:absolute;width:448px;height:540px;border-radius:18px;cursor:pointer}
+.sel{position:absolute;width:568px;height:660px;pointer-events:none;display:none}
+/* nombre */
+.fld{position:absolute;left:82px;width:916px;height:120px;display:flex;align-items:center;padding-left:28px;font:700 54px Montserrat;color:#F5F0E6;cursor:text;border-radius:16px}
+.fld.act::after{content:"";width:4px;height:64px;background:#E3A72F;margin-left:6px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+#kb{position:absolute;left:40px;top:1380px;width:1000px;display:grid;gap:12px}
+.kr{display:flex;gap:10px;justify-content:center}
+.k{flex:0 0 86px;height:96px;border-radius:14px;background:rgba(18,23,43,.85);border:2px solid rgba(245,240,230,.35);color:#F5F0E6;font:700 38px Montserrat;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.k:active{background:#E3A72F;color:#12172B}
+.k.w{flex:0 0 200px;font-size:28px}.k.sp{flex:0 0 420px}
+/* tiles carrera */
+.ct{position:absolute;cursor:pointer}
+.ct img{position:absolute;left:-30px;top:-30px;width:350px;height:220px;max-width:none}
+.ct span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 48px Montserrat;color:#F5F0E6}
+.ct.on span{color:#12172B}
+.ct.g span{font-size:58px}
+.ct.c3 span{font-size:30px;line-height:1.15;padding:0 18px;text-align:center}
+/* carrusel */
+.car{position:absolute;inset:0;overflow:hidden}
+.opt{position:absolute;width:667px;height:827px;border-radius:20px;transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .3s;transform-origin:center;cursor:pointer;border:3px solid #F5F0E6}
+.opt.act{border:6px solid #E3A72F;box-shadow:0 0 44px 14px rgba(227,167,47,.6)}
+.olab{position:absolute;left:0;right:0;top:1390px;display:flex;justify-content:center;pointer-events:none}
+.olab img{height:80px}
+/* foto */
+#feed{position:absolute;left:215px;top:337px;width:650px;height:1203px;border-radius:12px;overflow:hidden;background:#000}
+#feed img{width:100%;height:100%;object-fit:cover;filter:blur(18px) brightness(.55)}
+#feed.real img{filter:none}
+#guide{position:absolute;inset:0}
+#count{position:absolute;left:0;right:0;top:878px;transform:translateY(-50%);text-align:center;font:700 455px Oswald;color:rgba(245,240,230,.8);-webkit-text-stroke:8px rgba(18,23,43,.6);pointer-events:none}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#up{position:absolute;left:0;right:0;top:1560px;text-align:center;font:700 28px Montserrat;color:#cfcbc0}
+#up label{cursor:pointer;text-decoration:underline}
+/* carga */
+#adp{position:absolute;left:73px;top:376px;width:935px;height:1169px;border-radius:24px;background:rgba(18,23,43,.8);border:3px solid rgba(227,167,47,.55);display:flex;align-items:center;justify-content:center}
+#adp img{width:903px;border-radius:16px}
+#pct{position:absolute;left:0;right:0;top:1590px;text-align:center;font:700 32px Montserrat}
+#track{position:absolute;left:398px;top:1640px;width:283px;height:48px;border-radius:24px;background:#12172B;border:3px solid #E3A72F}
+#fill{position:absolute;left:4px;top:3px;height:36px;border-radius:18px;background:#F5F0E6;width:0}
+/* resultado */
+#resbox{position:absolute;left:90px;top:330px;width:900px;height:1070px;display:flex;align-items:center;justify-content:center}
+#resbox img{max-width:100%;max-height:100%;border:6px solid #F5F0E6;opacity:0;transition:opacity .8s}
+#qr{position:absolute;left:138px;top:1448px;width:244px;height:244px;border-radius:14px;background:#fff;padding:14px}
+</style>
+</head>
+<body>
+<div id="wrap">
+<div id="box"><div id="stage">
+
+<section class="scr on" id="s-welcome">
+  <img class="bg" src="a/welcome-screen.jpg" alt="">
+  <img class="abs" src="a/logo-uanl-blanco.png" style="left:350px;top:70px;width:380px;height:160px;object-fit:contain" alt="UANL">
+  <img id="shield" src="a/logo-gradbooth.png" alt="Gradbooth Experience">
+  <img class="btn" data-go="gender" src="a/start-button.png" style="left:307px;top:1329px" alt="Iniciar">
+</section>
+
+<section class="scr" id="s-experience">
+  <img class="bg" src="a/experience-screen.jpg" alt="">
+  <div id="tiles"></div>
+  <img class="sel" id="expsel" src="a/exp-selected-frame.png" alt="">
+  <img class="btn off" id="expnext" src="a/next-button.png" style="left:307px;top:1649px" alt="Siguiente">
+</section>
+
+<section class="scr" id="s-name">
+  <img class="bg" src="a/name-screen.jpg" alt="">
+  <div class="fld act" id="f-n" style="top:530px"></div>
+  <div class="fld" id="f-a" style="top:830px"></div>
+  <img class="btn off" id="namenext" src="a/next-button.png" style="left:307px;top:1210px" alt="Siguiente">
+  <div id="kb"></div>
+</section>
+
+<section class="scr" id="s-career">
+  <img class="bg" src="a/career-screen.jpg" alt="">
+  <div id="ctiles"></div>
+  <img class="btn off" id="carnext" src="a/next-button.png" style="left:307px;top:1399px" alt="Siguiente">
+</section>
+
+<section class="scr" id="s-gender">
+  <img class="bg" src="a/gender-screen.jpg" alt="">
+  <img class="hit" id="g0" src="a/gender-graduada-off.png" style="left:61px;top:460px" alt="Graduada">
+  <img class="hit" id="g1" src="a/gender-graduado-off.png" style="left:549px;top:460px" alt="Graduado">
+  <img class="btn off" id="gennext" src="a/next-button.png" style="left:307px;top:1367px" alt="Siguiente">
+</section>
+
+<section class="scr" id="s-carousel">
+  <img class="bg" id="carbg" src="a/style-screen.jpg" alt="">
+  <div class="car" id="car"></div>
+  <div class="olab"><img id="olab" src="" alt=""></div>
+  <img class="btn" id="carousnext" src="a/next-button.png" style="left:307px;top:1489px" alt="Siguiente">
+</section>
+
+<section class="scr" id="s-photo">
+  <img class="bg" src="a/photo-screen.jpg" alt="">
+  <div id="feed"><img id="feedimg" src="a/res-grad-card.jpg" alt="">
+    <svg id="guide" viewBox="0 0 650 1203"><ellipse cx="325" cy="430" rx="140" ry="170" fill="none" stroke="#F5F0E6" stroke-opacity=".6" stroke-width="6" stroke-dasharray="14 14"/><path d="M25 1203 C25 820 625 820 625 1203" fill="none" stroke="#F5F0E6" stroke-opacity=".6" stroke-width="6"/><text x="325" y="60" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="28" fill="#F5F0E6" fill-opacity=".8">● CÁMARA</text></svg>
+  </div>
+  <div id="count"></div>
+  <img class="btn" id="shoot" src="a/photo-button.png" style="left:307px;top:1364px" alt="Tomar foto">
+  <div id="up"><label for="file">Solo en el demo: usar una foto propia</label><input type="file" id="file" accept="image/*" hidden></div>
+  <div id="flash"></div>
+</section>
+
+<section class="scr" id="s-loading">
+  <img class="bg" src="a/loading-screen.jpg" alt="">
+  <div id="adp"><img src="a/ad.jpg" alt="Anuncio"></div>
+  <div id="pct">0%</div>
+  <div id="track"><div id="fill"></div></div>
+</section>
+
+<section class="scr" id="s-result">
+  <img class="bg" src="a/result-screen.jpg" alt="">
+  <div id="resbox"><img id="resimg" src="" alt="Resultado"></div>
+  <div id="qr"><svg id="qrsvg" viewBox="0 0 21 21" width="216" height="216" shape-rendering="crispEdges"></svg></div>
+  <img class="btn" data-go="welcome" src="a/home-button.png" style="left:479px;top:1579px" alt="Home">
+</section>
+
+</div></div>
+<div class="note">Demo del recorrido. La foto es simulada y el resultado es un ejemplo por experiencia.</div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const stage=$('stage'),box=$('box');
+function fit(){const s=Math.min((innerHeight-40)/1920,(innerWidth-16)/1080);stage.style.transform=`scale(${s})`;box.style.width=1080*s+'px';box.style.height=1920*s+'px'}
+addEventListener('resize',fit);fit();
+
+const EXPS=[{k:'card',img:'grad-card',x:82,y:340,flow:['name','career']},{k:'poster',img:'grad-poster',x:550,y:340,flow:['car:style','name','career']},
+ {k:'memory',img:'memory-booth',x:82,y:990,flow:['car:session','car:background']},{k:'legacy',img:'future-legacy',x:550,y:990,flow:['name','career']}];
+const OPTS={style:['revista','moda','cine'],session:['individual','pareja','familia'],background:['escudo','campus','estudio']};
+const CARR=[['ing-mecanica-electrica','Mecánica y Eléctrica'],['ing-mecanica-administracion','Mecánica y Administración'],['ing-mecanica-admin-empresarial-dual','Mecánica y Adm. Empresarial (dual)'],['ing-mecatronica','Mecatrónica'],['ing-biomedica','Biomédica'],['ing-manufactura','Manufactura'],['ing-materiales','Materiales'],['ing-aeronautica','Aeronáutica'],['ing-automatizacion-sistemas-inteligentes','Automatización y Sist. Inteligentes']],GENS=['2025','2026','2027'];
+let S={},steps=[],si=0,cur='welcome';
+
+/* variante por género: -f / -m; si aún no existe, usa la imagen base */
+function gx(){return S.gen===1?'m':'f'}
+window.fb=(el,src)=>{el.onerror=null;el.src=src};
+function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));cur=id}
+function pt(e){const r=stage.getBoundingClientRect(),s=r.width/1080;return[(e.clientX-r.left)/s,(e.clientY-r.top)/s]}
+stage.addEventListener('pointerdown',e=>{const[x,y]=pt(e);const d=document.createElement('div');d.className='ripple';d.style.left=x+'px';d.style.top=y+'px';stage.appendChild(d);setTimeout(()=>d.remove(),520)});
+
+function reset(){S={exp:null,n:'',a:'',field:'n',c:null,g:null,gen:null,opt:{}};steps=[];si=0;renderExp();renderName();renderCareer();renderGender()}
+function next(){si++;if(si<steps.length)enter(steps[si]);else enter('photo')}
+function enter(st){
+  if(st.startsWith('car:')){openCar(st.slice(4));return}
+  if(st==='photo'){photoReady();show('photo');return}
+  show(st);
+}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{if(b.dataset.go==='welcome')reset();show(b.dataset.go)});
+
+/* experiencia */
+function renderExp(){
+  $('tiles').innerHTML=EXPS.map((e,i)=>`<img class="tile" data-i="${i}" src="a/exp-${e.img}-${gx()}.jpg" onerror="fb(this,'a/exp-${e.img}.jpg')" style="left:${e.x}px;top:${e.y}px" alt="${e.img}">`).join('');
+  $('tiles').querySelectorAll('.tile').forEach(t=>t.onclick=()=>{const e=EXPS[+t.dataset.i];S.exp=e;$('expsel').style.cssText=`display:block;left:${e.x-60}px;top:${e.y-60}px`;$('expnext').classList.remove('off')});
+  $('expsel').style.display='none';$('expnext').classList.add('off');
+}
+$('expnext').onclick=()=>{steps=S.exp.flow;si=0;enter(steps[0])};
+
+/* nombre + teclado */
+const ROWS=['QWERTYUIOP','ASDFGHJKLÑ','ZXCVBNM'];
+$('kb').innerHTML=ROWS.map((r,i)=>`<div class="kr">${[...r].map(c=>`<div class="k" data-k="${c}">${c}</div>`).join('')}${i==2?'<div class="k w" data-k="BK">⌫</div>':''}</div>`).join('')+
+ `<div class="kr"><div class="k w" data-k="AC">´ acento</div><div class="k sp" data-k=" ">espacio</div><div class="k w" data-k="TAB">siguiente</div></div>`;
+let acc=false;const AC={A:'Á',E:'É',I:'Í',O:'Ó',U:'Ú'};
+function cap(s){return s.toLowerCase().replace(/(^|\s)(\S)/g,(m,a,b)=>a+b.toUpperCase())}
+function renderName(){$('f-n').textContent=cap(S.n);$('f-a').textContent=cap(S.a);$('f-n').classList.toggle('act',S.field==='n');$('f-a').classList.toggle('act',S.field==='a');$('namenext').classList.toggle('off',!(S.n.trim()&&S.a.trim()))}
+$('kb').onclick=e=>{const k=e.target.dataset.k;if(!k)return;const f=S.field;
+  if(k==='BK')S[f]=S[f].slice(0,-1);else if(k==='AC'){acc=true;return}else if(k==='TAB')S.field=f==='n'?'a':'n';
+  else{let c=k;if(acc&&AC[c])c=AC[c];if(S[f].length<22)S[f]+=c}acc=false;renderName()};
+$('f-n').onclick=()=>{S.field='n';renderName()};$('f-a').onclick=()=>{S.field='a';renderName()};
+$('namenext').onclick=next;
+
+/* carrera */
+function renderCareer(){
+  let h=CARR.map(([k,c],i)=>{const x=[82,395,708][i%3],y=430+Math.floor(i/3)*184,on=S.c===k;return`<div class="ct c3${on?' on':''}" data-c="${k}" style="left:${x}px;top:${y}px;width:290px;height:160px"><img src="a/tile-generation-${on?'on':'off'}.png" alt=""><span>${c}</span></div>`}).join('');
+  h+=GENS.map((g,i)=>{const on=S.g===g;return`<div class="ct g${on?' on':''}" data-g="${g}" style="left:${[82,395,708][i]}px;top:1110px;width:290px;height:160px"><img src="a/tile-generation-${on?'on':'off'}.png" alt=""><span>${g}</span></div>`}).join('');
+  $('ctiles').innerHTML=h;
+  $('ctiles').querySelectorAll('.ct').forEach(t=>t.onclick=()=>{if(t.dataset.c)S.c=t.dataset.c;else S.g=t.dataset.g;renderCareer()});
+  $('carnext').classList.toggle('off',!(S.c&&S.g));
+}
+$('carnext').onclick=next;
+
+/* género */
+function renderGender(){[0,1].forEach(i=>$('g'+i).src=`a/gender-${i?'graduado':'graduada'}-${S.gen===i?'on':'off'}.png`);$('gennext').classList.toggle('off',S.gen==null)}
+$('g0').onclick=()=>{S.gen=0;renderGender()};$('g1').onclick=()=>{S.gen=1;renderGender()};$('gennext').onclick=()=>{renderExp();show('experience')};
+
+/* carrusel */
+let ck='style',cp=0;
+function openCar(k){ck=k;cp=0;$('carbg').src=`a/${k}-screen.jpg`;
+  $('car').innerHTML=OPTS[k].map((o,i)=>`<img class="opt" data-i="${i}" src="a/opt-${k}-${o}-${gx()}.jpg" onerror="fb(this,'a/opt-${k}-${o}.jpg')" style="left:206px;top:546px" alt="${o}">`).join('');
+  $('car').querySelectorAll('.opt').forEach(o=>o.onclick=()=>{cp=+o.dataset.i;layCar()});layCar();show('carousel')}
+function layCar(){$('car').querySelectorAll('.opt').forEach((o,i)=>{const d=i-cp,s=1-.47*Math.min(Math.abs(d),1);o.style.transform=`translateX(${540*d}px) scale(${s})`;o.style.zIndex=10-Math.abs(d);o.classList.toggle('act',d===0);o.style.opacity=Math.abs(d)>1?0:1});
+  $('olab').src=`a/label-${OPTS[ck][cp]}.png`;S.opt[ck]=OPTS[ck][cp]}
+let sx=null;$('car').addEventListener('pointerdown',e=>sx=e.clientX);
+$('car').addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>30){cp=Math.max(0,Math.min(2,cp+(dx<0?1:-1)));layCar()}});
+addEventListener('keydown',e=>{if(cur!=='carousel')return;if(e.key==='ArrowRight'&&cp<2){cp++;layCar()}if(e.key==='ArrowLeft'&&cp>0){cp--;layCar()}});
+$('carousnext').onclick=next;
+
+/* foto */
+let busy=false,userPhoto=null;
+function photoReady(){busy=false;$('shoot').style.display='';$('count').textContent='';$('up').style.display='';
+  {const fi=$('feedimg');fi.onerror=()=>fb(fi,`a/res-${S.exp.img}.jpg`);fi.src=userPhoto||`a/res-${S.exp.img}-${gx()}.jpg`;}$('feed').classList.toggle('real',!!userPhoto)}
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{userPhoto=r.result;photoReady()};r.readAsDataURL(f)};
+$('shoot').onclick=()=>{if(busy)return;busy=true;$('shoot').style.display='none';$('up').style.display='none';let n=3;
+  const tick=()=>{const c=$('count');c.textContent=n;c.animate([{transform:'translateY(-50%) scale(1.25)'},{transform:'translateY(-50%) scale(.9)'}],{duration:1000,easing:'ease-out'});
+    if(--n>0)setTimeout(tick,1000);else setTimeout(()=>{c.textContent='';$('flash').animate([{opacity:1},{opacity:0}],{duration:330});setTimeout(load,450)},1000)};tick()};
+
+/* carga */
+function load(){show('loading');const t0=performance.now(),D=4500;
+  const f=now=>{let p=Math.min(1,(now-t0)/D);p=1-Math.pow(1-p,3);$('fill').style.width=270*p+'px';$('pct').textContent=Math.round(p*100)+'%';
+    if(p<1)requestAnimationFrame(f);else setTimeout(result,350)};requestAnimationFrame(f)}
+
+/* resultado */
+function qr(){let h='';let seed=7;const r=()=>(seed=(seed*9301+49297)%233280)/233280;
+  const fin=(x,y)=>{for(const[ox,oy]of[[0,0],[14,0],[0,14]]){if(x>=ox&&x<ox+7&&y>=oy&&y<oy+7){const d=Math.max(Math.abs(x-ox-3),Math.abs(y-oy-3));return d!==2}}return null};
+  for(let y=0;y<21;y++)for(let x=0;x<21;x++){const f=fin(x,y);if(f===true||(f===null&&r()<.5))h+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#12172B"/>`}$('qrsvg').innerHTML=h}
+function result(){const im=$('resimg');im.style.opacity=0;im.onload=()=>im.style.opacity=1;im.onerror=()=>fb(im,`a/res-${S.exp.img}.jpg`);im.src=(S.exp.k==='legacy'&&S.c)?`a/res-future-legacy-${S.c}-${gx()}.jpg`:`a/res-${S.exp.img}-${gx()}.jpg`;show('result')}
+qr();reset();
+}
+</script>
+</body>
+</html>
+
+</body></html>
