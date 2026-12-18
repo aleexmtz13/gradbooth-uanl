@@ -1,0 +1,234 @@
+{
+  "canvas": [
+    1080,
+    1920
+  ],
+  "boton_unico": [
+    446,
+    122
+  ],
+  "screens": {
+    "welcome": {
+      "logo_top": {
+        "x": 350,
+        "y": 70,
+        "w": 380,
+        "h": 160
+      },
+      "shield": {
+        "cx": 540,
+        "cy": 800,
+        "w": 826,
+        "h": 741,
+        "anim": "latido 1.2 s"
+      },
+      "btn_start": {
+        "cx": 540,
+        "cy": 1400,
+        "w": 446,
+        "h": 122
+      }
+    },
+    "experiencia": {
+      "tile_1": {
+        "x": 82,
+        "y": 340,
+        "w": 448,
+        "h": 540,
+        "label_cy": 920,
+        "exp": "GRAD CARD",
+        "valor": "card"
+      },
+      "tile_2": {
+        "x": 550,
+        "y": 340,
+        "w": 448,
+        "h": 540,
+        "label_cy": 920,
+        "exp": "GRAD POSTER",
+        "valor": "poster"
+      },
+      "tile_3": {
+        "x": 316,
+        "y": 990,
+        "w": 448,
+        "h": 540,
+        "label_cy": 1570,
+        "exp": "FUTURE LEGACY",
+        "valor": "legacy"
+      },
+      "btn_next": {
+        "cx": 540,
+        "cy": 1720,
+        "w": 446,
+        "h": 122
+      },
+      "_nota": "Tótem 1: 3 experiencias. Future Legacy va centrado en la fila 2 (x 316). Marco de seleccionado en (x − 60, y − 60). La base experience-screen.png ya trae los 3 labels en su lugar."
+    },
+    "name": {
+      "field_name": {
+        "x": 82,
+        "y": 530,
+        "w": 916,
+        "h": 120
+      },
+      "field_last": {
+        "x": 82,
+        "y": 830,
+        "w": 916,
+        "h": 120
+      },
+      "btn_next": {
+        "cx": 540,
+        "cy": 1281,
+        "w": 446,
+        "h": 122
+      }
+    },
+    "carrera": {
+      "tiles_carrera": {
+        "x": 82,
+        "y": 430,
+        "w": 916,
+        "h": 528,
+        "tile": [
+          445,
+          160
+        ],
+        "cols": 2,
+        "gap": 24
+      },
+      "tiles_generacion": {
+        "x": 82,
+        "y": 1110,
+        "w": 916,
+        "h": 160,
+        "tile": [
+          290,
+          160
+        ],
+        "cols": 3
+      },
+      "btn_next": {
+        "cx": 540,
+        "cy": 1470,
+        "w": 446,
+        "h": 122
+      }
+    },
+    "genero": {
+      "graduada": {
+        "x": 61,
+        "y": 460,
+        "w": 470,
+        "h": 620
+      },
+      "graduado": {
+        "x": 549,
+        "y": 460,
+        "w": 470,
+        "h": 620
+      },
+      "btn_next": {
+        "cx": 540,
+        "cy": 1438,
+        "w": 446,
+        "h": 122
+      }
+    },
+    "carrusel": {
+      "active": {
+        "x": 206,
+        "y": 546,
+        "w": 667,
+        "h": 827
+      },
+      "next_peek": {
+        "x": 903,
+        "y": 740,
+        "w": 354,
+        "h": 440
+      },
+      "label": {
+        "cx": 540,
+        "cy": 1430
+      },
+      "btn_next": {
+        "cx": 540,
+        "cy": 1560,
+        "w": 446,
+        "h": 122
+      },
+      "_nota": "Tótem 1: el carrusel solo se usa para Estilo (Grad Poster)."
+    },
+    "photo": {
+      "camera": {
+        "x": 215,
+        "y": 337,
+        "w": 650,
+        "h": 1203,
+        "nota": "ventana chroma del fondo"
+      },
+      "countdown": {
+        "cx": 540,
+        "cy": 878,
+        "size": 455
+      },
+      "btn_photo": {
+        "cx": 540,
+        "cy": 1435,
+        "w": 446,
+        "h": 122,
+        "nota": "dentro del marco"
+      }
+    },
+    "loading": {
+      "ad": {
+        "x": 73,
+        "y": 376,
+        "w": 935,
+        "h": 1169,
+        "nota": "imagen o video del patrocinador"
+      },
+      "pct_text": {
+        "cx": 540,
+        "cy": 1610
+      },
+      "bar_track": {
+        "x": 398,
+        "y": 1640,
+        "w": 283,
+        "h": 48
+      },
+      "bar_fill": {
+        "x": 405,
+        "y": 1646,
+        "w_max": 270,
+        "h": 36
+      }
+    },
+    "result": {
+      "image": {
+        "x": 90,
+        "y": 330,
+        "w": 900,
+        "h": 1070,
+        "fit": "contain"
+      },
+      "qr": {
+        "x": 152,
+        "y": 1462,
+        "w": 216,
+        "h": 216,
+        "card_margin": 14
+      },
+      "btn_home": {
+        "cx": 712,
+        "cy": 1650,
+        "w": 446,
+        "h": 122
+      }
+    }
+  },
+  "_totem": "TOTEM 1 · FACE SWAP"
+}

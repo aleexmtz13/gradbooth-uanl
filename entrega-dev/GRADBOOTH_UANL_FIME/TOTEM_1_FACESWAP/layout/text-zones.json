@@ -1,0 +1,421 @@
+{
+  "_info": {
+    "que_es": "Zonas de texto personalizado que pinta el template sobre cada base limpia (templates/<experiencia>/). La IA nunca escribe texto.",
+    "coordenadas": "Normalizadas 0-1 respecto al lienzo de la base: x, y = esquina superior izquierda de la caja; w, h = ancho y alto. Multiplicar por el tamaño real del template.",
+    "size": "Tamaño de fuente inicial como fracción del ALTO del lienzo. Si el texto no cabe en w, reducir hasta min_size (fit = shrink).",
+    "variables": "{nombre} {apellido} {titulo} (Ing. para todas las carreras de FIME) {carrera} (nombres[carrera].nombre de data/carreras-fime.json) {anio} (2025 | 2026 | 2027) {hito_5} {hito_10} {hito_15} {hito_20} (titulo m/f de cada hito) {revista} {titular_revista} (bloque revista de data/carreras-fime.json)",
+    "fuentes": "Ver bloque fonts: cada estilo apunta a su archivo en /fonts. Todas con licencia SIL OFL (uso comercial libre), descargadas de FontSpace; licencias en /fonts/licencias.",
+    "line_height": "Interlineado de zonas de varias líneas, como múltiplo del tamaño de fuente (1.05 = líneas apretadas tipo titular de revista).",
+    "group": "Zonas con el mismo \"group\" se ajustan cada una (shrink-to-fit) y luego TODAS usan el tamaño más chico resultante, para que se vean parejas (p. ej. los 4 hitos de Future Legacy).",
+    "bases": "Rutas relativas a la carpeta de este tótem. Todas las bases ya vienen al tamaño exacto de canvas."
+  },
+  "fonts": {
+    "serif_texto": {
+      "familia": "Source Serif Pro",
+      "400": "SourceSerifPro-Regular.ttf",
+      "600": "SourceSerifPro-Semibold.ttf",
+      "700": "SourceSerifPro-Bold.ttf"
+    },
+    "serif_revista": {
+      "familia": "Playfair Display",
+      "700": "PlayfairDisplay-Bold.ttf"
+    },
+    "didone_moda": {
+      "familia": "Theano Didot",
+      "400": "TheanoDidot-Regular.ttf"
+    },
+    "titulo_cine": {
+      "familia": "Cinzel",
+      "700": "Cinzel-Bold.ttf"
+    },
+    "serif_elegante_italica": {
+      "familia": "Cormorant Garamond",
+      "500i": "CormorantGaramond-MediumItalic.ttf"
+    },
+    "serif_italica": {
+      "familia": "EB Garamond",
+      "400i": "EBGaramond12-Italic.ttf"
+    },
+    "sans": {
+      "familia": "DM Sans",
+      "400": "DMSans-Regular.ttf",
+      "500": "DMSans-Medium.ttf",
+      "700": "DMSans-Bold.ttf"
+    }
+  },
+  "templates": {
+    "grad-card": {
+      "bases": [
+        "templates/grad-card/grad-card-f.png",
+        "templates/grad-card/grad-card-m.png"
+      ],
+      "canvas": [
+        832,
+        1248
+      ],
+      "zones": [
+        {
+          "id": "nombre",
+          "text": "{titulo} {nombre} {apellido}",
+          "x": 0.1,
+          "y": 0.802,
+          "w": 0.8,
+          "h": 0.06,
+          "align": "center",
+          "font": "serif_texto",
+          "weight": 600,
+          "size": 0.05,
+          "min_size": 0.034,
+          "color": "#1C1C1C"
+        },
+        {
+          "id": "carrera",
+          "text": "{carrera}",
+          "x": 0.14,
+          "y": 0.862,
+          "w": 0.72,
+          "h": 0.034,
+          "align": "center",
+          "font": "serif_texto",
+          "weight": 600,
+          "size": 0.03,
+          "min_size": 0.022,
+          "color": "#B8862F"
+        },
+        {
+          "id": "generacion",
+          "text": "Generación {anio}",
+          "x": 0.16,
+          "y": 0.898,
+          "w": 0.68,
+          "h": 0.03,
+          "align": "center",
+          "font": "serif_texto",
+          "weight": 600,
+          "size": 0.026,
+          "min_size": 0.02,
+          "color": "#262626"
+        }
+      ]
+    },
+    "grad-poster-revista": {
+      "bases": [
+        "templates/grad-poster/revista-f.png",
+        "templates/grad-poster/revista-m.png"
+      ],
+      "canvas": [
+        896,
+        1200
+      ],
+      "zones": [
+        {
+          "id": "cabecera",
+          "text": "{revista}",
+          "x": 0.03,
+          "y": 0.0,
+          "w": 0.94,
+          "h": 0.165,
+          "align": "center",
+          "font": "serif_revista",
+          "weight": 700,
+          "size": 0.2,
+          "min_size": 0.12,
+          "color": "#FFFFFF",
+          "case": "upper",
+          "nota": "{revista} = INGENIO (propuesta, ver data/carreras-fime.json). Va DETRÁS de la cabeza si se superpone (capa debajo del recorte de la persona)"
+        },
+        {
+          "id": "titular",
+          "text": "{titular_revista}",
+          "x": 0.055,
+          "y": 0.812,
+          "w": 0.7,
+          "h": 0.105,
+          "align": "left",
+          "font": "serif_texto",
+          "weight": 600,
+          "size": 0.055,
+          "min_size": 0.04,
+          "color": "#FFFFFF",
+          "lines": 2,
+          "force_lines": true,
+          "line_height": 1.05
+        },
+        {
+          "id": "firma",
+          "text": "{nombre} {apellido} · Generación {anio}",
+          "x": 0.055,
+          "y": 0.928,
+          "w": 0.6,
+          "h": 0.03,
+          "align": "left",
+          "font": "sans",
+          "weight": 500,
+          "size": 0.025,
+          "min_size": 0.018,
+          "color": "#EDEDED"
+        }
+      ]
+    },
+    "grad-poster-moda": {
+      "bases": [
+        "templates/grad-poster/moda-f.png",
+        "templates/grad-poster/moda-m.png"
+      ],
+      "canvas": [
+        895,
+        1120
+      ],
+      "zones": [
+        {
+          "id": "cabecera",
+          "text": "AURA",
+          "x": 0.045,
+          "y": 0.03,
+          "w": 0.91,
+          "h": 0.22,
+          "align": "center",
+          "font": "didone_moda",
+          "weight": 400,
+          "size": 0.27,
+          "min_size": 0.15,
+          "color": "#F7F3EC",
+          "fijo": true,
+          "nota": "Capa debajo del recorte de la persona para que la cabeza tape parte de la cabecera"
+        },
+        {
+          "id": "firma_nombre",
+          "text": "{nombre} {apellido}",
+          "x": 0.045,
+          "y": 0.925,
+          "w": 0.45,
+          "h": 0.022,
+          "align": "left",
+          "font": "sans",
+          "weight": 700,
+          "size": 0.017,
+          "min_size": 0.013,
+          "color": "#FFFFFF",
+          "case": "upper",
+          "tracking": 0.04
+        },
+        {
+          "id": "firma_edicion",
+          "text": "Edición Generación {anio}",
+          "x": 0.045,
+          "y": 0.949,
+          "w": 0.45,
+          "h": 0.022,
+          "align": "left",
+          "font": "sans",
+          "weight": 400,
+          "size": 0.016,
+          "min_size": 0.013,
+          "color": "#FFFFFF",
+          "case": "upper",
+          "tracking": 0.06
+        }
+      ]
+    },
+    "grad-poster-cine": {
+      "bases": [
+        "templates/grad-poster/cine-f.png",
+        "templates/grad-poster/cine-m.png"
+      ],
+      "canvas": [
+        895,
+        1120
+      ],
+      "zones": [
+        {
+          "id": "titulo",
+          "text": "{nombre} {apellido}",
+          "x": 0.08,
+          "y": 0.78,
+          "w": 0.84,
+          "h": 0.07,
+          "align": "center",
+          "font": "titulo_cine",
+          "weight": 700,
+          "size": 0.066,
+          "min_size": 0.04,
+          "color": "gradient(#FFFFFF,#CFC6B4)",
+          "case": "upper",
+          "shadow": "0 2px 8px rgba(0,0,0,.6)"
+        },
+        {
+          "id": "tagline",
+          "text": "Su historia apenas comienza",
+          "x": 0.2,
+          "y": 0.851,
+          "w": 0.6,
+          "h": 0.036,
+          "align": "center",
+          "font": "serif_elegante_italica",
+          "weight": "500i",
+          "style": "italic",
+          "size": 0.032,
+          "min_size": 0.032,
+          "color": "#F1E6CF",
+          "fijo": true
+        },
+        {
+          "id": "creditos",
+          "text": "Próximamente · Generación {anio}",
+          "x": 0.25,
+          "y": 0.966,
+          "w": 0.5,
+          "h": 0.02,
+          "align": "center",
+          "font": "sans",
+          "weight": 400,
+          "size": 0.017,
+          "min_size": 0.013,
+          "color": "#C9C2B4",
+          "tracking": 0.12
+        }
+      ]
+    },
+    "future-legacy": {
+      "bases": [
+        "templates/future-legacy/ing-mecanica-electrica-f.png",
+        "templates/future-legacy/ing-mecanica-electrica-m.png",
+        "templates/future-legacy/ing-mecanica-administracion-f.png",
+        "templates/future-legacy/ing-mecanica-administracion-m.png",
+        "templates/future-legacy/ing-mecanica-admin-empresarial-dual-f.png",
+        "templates/future-legacy/ing-mecanica-admin-empresarial-dual-m.png",
+        "templates/future-legacy/ing-mecatronica-f.png",
+        "templates/future-legacy/ing-mecatronica-m.png",
+        "templates/future-legacy/ing-biomedica-f.png",
+        "templates/future-legacy/ing-biomedica-m.png",
+        "templates/future-legacy/ing-manufactura-f.png",
+        "templates/future-legacy/ing-manufactura-m.png",
+        "templates/future-legacy/ing-materiales-f.png",
+        "templates/future-legacy/ing-materiales-m.png",
+        "templates/future-legacy/ing-aeronautica-f.png",
+        "templates/future-legacy/ing-aeronautica-m.png",
+        "templates/future-legacy/ing-automatizacion-sistemas-inteligentes-f.png",
+        "templates/future-legacy/ing-automatizacion-sistemas-inteligentes-m.png"
+      ],
+      "canvas": [
+        895,
+        1120
+      ],
+      "zones": [
+        {
+          "id": "nombre",
+          "text": "{nombre} {apellido}",
+          "x": 0.2,
+          "y": 0.166,
+          "w": 0.6,
+          "h": 0.048,
+          "align": "center",
+          "font": "serif_texto",
+          "weight": 400,
+          "size": 0.044,
+          "min_size": 0.03,
+          "color": "#1E1E1E"
+        },
+        {
+          "id": "carrera_generacion",
+          "text": "{carrera} · Generación {anio}",
+          "x": 0.12,
+          "y": 0.216,
+          "w": 0.76,
+          "h": 0.026,
+          "align": "center",
+          "font": "serif_texto",
+          "weight": 400,
+          "size": 0.022,
+          "min_size": 0.016,
+          "color": "#2E2E2E"
+        },
+        {
+          "id": "hito_5",
+          "text": "Año 5 · {hito_5}",
+          "x": 0.06,
+          "y": 0.481,
+          "w": 0.215,
+          "h": 0.04,
+          "align": "center",
+          "font": "serif_texto",
+          "weight": 600,
+          "size": 0.0145,
+          "min_size": 0.0105,
+          "color": "#2E2E2E",
+          "lines": 2,
+          "force_lines": true,
+          "group": "hitos"
+        },
+        {
+          "id": "hito_10",
+          "text": "Año 10 · {hito_10}",
+          "x": 0.72,
+          "y": 0.481,
+          "w": 0.215,
+          "h": 0.04,
+          "align": "center",
+          "font": "serif_texto",
+          "weight": 600,
+          "size": 0.0145,
+          "min_size": 0.0105,
+          "color": "#2E2E2E",
+          "lines": 2,
+          "force_lines": true,
+          "group": "hitos"
+        },
+        {
+          "id": "hito_15",
+          "text": "Año 15 · {hito_15}",
+          "x": 0.06,
+          "y": 0.865,
+          "w": 0.215,
+          "h": 0.04,
+          "align": "center",
+          "font": "serif_texto",
+          "weight": 600,
+          "size": 0.0145,
+          "min_size": 0.0105,
+          "color": "#2E2E2E",
+          "lines": 2,
+          "force_lines": true,
+          "group": "hitos"
+        },
+        {
+          "id": "hito_20",
+          "text": "Año 20 · {hito_20}",
+          "x": 0.72,
+          "y": 0.865,
+          "w": 0.215,
+          "h": 0.04,
+          "align": "center",
+          "font": "serif_texto",
+          "weight": 600,
+          "size": 0.0145,
+          "min_size": 0.0105,
+          "color": "#2E2E2E",
+          "lines": 2,
+          "force_lines": true,
+          "group": "hitos"
+        },
+        {
+          "id": "frase",
+          "text": "Tu historia apenas comienza",
+          "x": 0.25,
+          "y": 0.908,
+          "w": 0.5,
+          "h": 0.034,
+          "align": "center",
+          "font": "serif_italica",
+          "weight": "400i",
+          "style": "italic",
+          "size": 0.027,
+          "min_size": 0.027,
+          "color": "#1E1E1E",
+          "fijo": true
+        }
+      ]
+    }
+  },
+  "_totem": "TOTEM 1 · FACE SWAP (Grad Card, Grad Poster, Future Legacy)"
+}
