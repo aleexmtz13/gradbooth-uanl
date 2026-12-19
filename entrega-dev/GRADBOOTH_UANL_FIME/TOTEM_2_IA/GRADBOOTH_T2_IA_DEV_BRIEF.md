@@ -1,4 +1,6 @@
 # 🎓 GRADBOOTH · EXPERIENCE (UANL · FIME) — TÓTEM 2 · GENERACIÓN CON IA
+
+> **Actualización · CAMBIO 01 (19 dic 2026):** foto familiar con ventana de cámara horizontal y placa azul marino detrás del texto de Memory Booth. Ver `CAMBIO_01_FOTO_FAMILIAR_Y_PLACA_TEXTO.md`; manda sobre este brief en esos dos puntos.
 ## Dev Brief · Tótem fotográfico con generación de imagen por IA sobre templates (OpenRouter · Nano Banana 3)
 ### Versión 1.0 · 18 dic 2026
 

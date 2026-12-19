@@ -189,6 +189,36 @@
         "nota": "dentro del marco"
       }
     },
+    "photo_familia": {
+      "_nota": "CAMBIO 01 · Solo Tótem 2, Memory Booth con sesión = familia. Las demás experiencias y sesiones usan 'photo' (vertical).",
+      "base": "screen/photo-screen-h.png",
+      "mask": "elements/camera-mask-h.png",
+      "camera": {
+        "x": 60,
+        "y": 600,
+        "w": 960,
+        "h": 640,
+        "aspect": "3:2",
+        "radius": 22,
+        "nota": "ventana chroma horizontal del fondo"
+      },
+      "label_camara": {
+        "cx": 540,
+        "cy": 632
+      },
+      "countdown": {
+        "cx": 540,
+        "cy": 920,
+        "size": 360
+      },
+      "btn_photo": {
+        "cx": 540,
+        "cy": 1370,
+        "w": 446,
+        "h": 136,
+        "nota": "FUERA del marco, debajo, para no tapar a la familia"
+      }
+    },
     "loading": {
       "ad": {
         "x": 73,

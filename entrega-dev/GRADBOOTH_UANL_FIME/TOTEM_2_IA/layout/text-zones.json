@@ -428,20 +428,24 @@
       ],
       "zones": [
         {
-          "id": "degradado",
+          "id": "placa",
           "tipo": "capa",
-          "x": 0,
-          "y": 0.8,
-          "w": 1,
-          "h": 0.2,
-          "color": "linear(transparent → rgba(0,0,0,.45))",
-          "nota": "Degradado oscuro inferior para que el pie se lea sobre la ropa"
+          "_cambio": "CAMBIO 01 (reemplaza al degradado)",
+          "color": "#12172B",
+          "opacidad": 0.92,
+          "forma": "rectángulo redondeado, radio = 18 % de su alto",
+          "tamano": "se ajusta al texto: ancho = ancho del texto + 2 × (1.0 × tamaño de letra); alto = alto de línea + 2 × (0.45 × tamaño de letra)",
+          "centro": {
+            "x": 0.5,
+            "y": 0.925
+          },
+          "nota": "Se pinta justo antes del texto 'pie', centrada en él. Sin sombra en el texto."
         },
         {
           "id": "pie",
           "text": "Generación {anio} · {pie_sesion}",
           "x": 0.2,
-          "y": 0.905,
+          "y": 0.895,
           "w": 0.6,
           "h": 0.06,
           "align": "center",
@@ -449,8 +453,7 @@
           "weight": 400,
           "size": 0.046,
           "min_size": 0.034,
-          "color": "#FFFFFF",
-          "shadow": "0 1px 6px rgba(0,0,0,.5)",
+          "color": "#F5F0E6",
           "nota": "{pie_sesion}: individual = {nombre} {apellido} · pareja = {nombre} {apellido} · familia = Familia {apellido}"
         }
       ]
@@ -465,20 +468,24 @@
       ],
       "zones": [
         {
-          "id": "degradado",
+          "id": "placa",
           "tipo": "capa",
-          "x": 0,
-          "y": 0.8,
-          "w": 1,
-          "h": 0.2,
-          "color": "linear(transparent → rgba(0,0,0,.45))",
-          "nota": "Degradado oscuro inferior para que el pie se lea sobre la ropa"
+          "_cambio": "CAMBIO 01 (reemplaza al degradado)",
+          "color": "#12172B",
+          "opacidad": 0.92,
+          "forma": "rectángulo redondeado, radio = 18 % de su alto",
+          "tamano": "se ajusta al texto: ancho = ancho del texto + 2 × (1.0 × tamaño de letra); alto = alto de línea + 2 × (0.45 × tamaño de letra)",
+          "centro": {
+            "x": 0.5,
+            "y": 0.925
+          },
+          "nota": "Se pinta justo antes del texto 'pie', centrada en él. Sin sombra en el texto."
         },
         {
           "id": "pie",
           "text": "Generación {anio} · {pie_sesion}",
           "x": 0.1,
-          "y": 0.905,
+          "y": 0.895,
           "w": 0.8,
           "h": 0.06,
           "align": "center",
@@ -486,8 +493,7 @@
           "weight": 400,
           "size": 0.046,
           "min_size": 0.034,
-          "color": "#FFFFFF",
-          "shadow": "0 1px 6px rgba(0,0,0,.5)",
+          "color": "#F5F0E6",
           "nota": "{pie_sesion}: individual = {nombre} {apellido} · pareja = {nombre} {apellido} · familia = Familia {apellido} · el texto se pinta DESPUÉS del recorte, no se recorta el de la -h"
         }
       ]
@@ -504,28 +510,32 @@
       ],
       "zones": [
         {
-          "id": "degradado",
+          "id": "placa",
           "tipo": "capa",
-          "x": 0,
-          "y": 0.86,
-          "w": 1,
-          "h": 0.14,
-          "color": "linear(transparent → rgba(0,0,0,.40))"
+          "_cambio": "CAMBIO 01 (reemplaza al degradado)",
+          "color": "#12172B",
+          "opacidad": 0.92,
+          "forma": "rectángulo redondeado, radio = 18 % de su alto",
+          "tamano": "se ajusta al texto: ancho = ancho del texto + 2 × (1.0 × tamaño de letra); alto = alto de línea + 2 × (0.45 × tamaño de letra)",
+          "centro": {
+            "x": 0.5,
+            "y": 0.93
+          },
+          "nota": "Se pinta justo antes del texto 'pie', centrada en él. Sin sombra en el texto."
         },
         {
           "id": "pie",
           "text": "Generación {anio} · {pie_sesion}",
           "x": 0.1,
-          "y": 0.93,
+          "y": 0.915,
           "w": 0.8,
           "h": 0.03,
           "align": "center",
           "font": "serif_texto",
           "weight": 400,
-          "size": 0.024,
+          "size": 0.03,
           "min_size": 0.017,
-          "color": "#FFFFFF",
-          "shadow": "0 1px 6px rgba(0,0,0,.5)",
+          "color": "#F5F0E6",
           "nota": "{pie_sesion}: individual = {nombre} {apellido} · pareja = {nombre} {apellido} · familia = Familia {apellido}"
         }
       ]
